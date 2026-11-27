@@ -1,12 +1,11 @@
 import { useLayoutEffect, useRef } from 'react';
 import { gsap } from '../lib/gsap';
-import { MapPin, Mail, Github, Linkedin, ChevronDown } from 'lucide-react';
+import { MapPin, Mail, Github, Linkedin } from 'lucide-react';
 
 const Hero = () => {
   const sectionRef = useRef<HTMLElement>(null);
   const contentRef = useRef<HTMLDivElement>(null);
   const subtitleRef = useRef<HTMLDivElement>(null);
-  const scrollIndicatorRef = useRef<HTMLDivElement>(null);
 
   useLayoutEffect(() => {
     let ctx: ReturnType<typeof gsap.context> | null = null;
@@ -26,13 +25,6 @@ const Hero = () => {
                     { opacity: 0, y: 18 },
                     { opacity: 1, y: 0, duration: 0.45, ease: 'power2.out', force3D: true },
                     0
-                  );
-
-                  tl.fromTo(
-                    scrollIndicatorRef.current,
-                    { opacity: 0 },
-                    { opacity: 1, duration: 0.3, force3D: true },
-                    0.55
                   );
                 }, sectionRef);
               });
@@ -126,18 +118,6 @@ const Hero = () => {
             </a>
           </div>
         </div>
-      </div>
-
-      {/* Scroll Indicator */}
-      <div
-        ref={scrollIndicatorRef}
-        className="hidden md:flex absolute bottom-8 left-1/2 -translate-x-1/2 flex-col items-center z-20"
-        style={{ opacity: 0 }}
-      >
-        <span className="tracking-widest text-xs font-bold text-[#525252] dark:text-[#d4d4d4] uppercase mb-2">
-          Scroll
-        </span>
-        <ChevronDown className="w-5 h-5 animate-bounce text-[#525252] dark:text-[#d4d4d4]" />
       </div>
     </section>
   );

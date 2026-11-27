@@ -1,6 +1,7 @@
 import { useEffect, useRef } from 'react';
 import { gsap } from '../lib/gsap';
 import { Code, Smartphone, Layers } from 'lucide-react';
+import { getYearsOfExperience } from '../utils/experience';
 
 const About = () => {
   const sectionRef = useRef<HTMLElement>(null);
@@ -113,7 +114,7 @@ const About = () => {
   }, []);
 
   const stats = [
-    { value: 2, suffix: '+', label: 'Years Experience', icon: Code },
+    { value: getYearsOfExperience('2024-01-01'), suffix: '+', label: 'Years Experience', icon: Code },
     { value: 3, suffix: '+', label: 'Android & Cross-Platform Apps', icon: Smartphone },
     { value: 2, suffix: '+', label: 'Full-Stack Solutions Built', icon: Layers },
   ];
