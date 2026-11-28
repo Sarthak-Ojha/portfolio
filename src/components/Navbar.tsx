@@ -54,7 +54,7 @@ const Navbar = ({ darkMode, toggleDark }: NavbarProps) => {
             style={{ fontFamily: "'Space Grotesk', sans-serif" }}
             aria-label="Sarthak Ojha - Home"
           >
-            S
+            S_O
           </a>
 
           {/* Desktop Navigation */}
