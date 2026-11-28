@@ -1,7 +1,8 @@
 import { useEffect, useRef, useState } from 'react';
 import { gsap } from '../lib/gsap';
-import { Instagram, Send, CheckCircle, AlertCircle, Loader2 } from 'lucide-react';
+import { Instagram, Send, Loader2 } from 'lucide-react';
 import { useForm, ValidationError } from '@formspree/react';
+import { ToastContainer } from '../components/Toast';
 
 const Contact = () => {
   const sectionRef = useRef<HTMLElement>(null);
@@ -20,6 +21,19 @@ const Contact = () => {
   const [focusedField, setFocusedField] = useState<string | null>(null);
   const [emailError, setEmailError] = useState<string>('');
 
+  const [toasts, setToasts] = useState<Array<{ id: number; type: 'success' | 'error' | 'loading'; message: string }>>([]);
+
+  const addToast = (type: 'success' | 'error' | 'loading', message: string) => {
+    const id = Date.now();
+    setToasts(prev => [...prev, { id, type, message }]);
+    return id;
+  };
+
+  const removeToast = (id: number) => {
+    setToasts(prev => prev.filter(t => t.id !== id));
+  };
+
+  
   const validateEmail = (email: string) => {
     const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
     return emailRegex.test(email);
@@ -113,29 +127,42 @@ const Contact = () => {
       if (formRef.current) {
         formRef.current.reset();
       }
+      addToast('success', 'Thank you for your message! I will get back to you soon.');
     }
-  }, [state.succeeded]);
+    if (state.errors) {
+      addToast('error', 'Oops! Something went wrong. Please try again later.');
+    }
+  }, [state.succeeded, state.errors]);
 
   const handleFormSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
-    
+
     // Validate email before submission
     if (!validateEmail(formData.email)) {
       setEmailError('Please enter a valid email address');
       return;
     }
-    
+
     // Clear any previous email error
     setEmailError('');
-    
-    // Create a new FormData object
-    const submitData = new FormData();
-    submitData.append('name', formData.name);
-    submitData.append('email', formData.email);
-    submitData.append('message', formData.message);
-    
-    // Submit to Formspree
-    await handleSubmit(submitData as any);
+
+    const loadingToastId = addToast('loading', 'Sending message...');
+
+    try {
+      // Create a new FormData object
+      const submitData = new FormData();
+      submitData.append('name', formData.name);
+      submitData.append('email', formData.email);
+      submitData.append('message', formData.message);
+
+      // Submit to Formspree
+      await handleSubmit(submitData as any);
+
+      // Success handled by state.succeeded effect
+    } catch (error) {
+      removeToast(loadingToastId);
+      addToast('error', 'Failed to send message. Please try again.');
+    }
   };
 
   const socialLinks = [
@@ -169,25 +196,6 @@ const Contact = () => {
         <div className="grid grid-cols-1 md:grid-cols-2 gap-8 lg:gap-16 items-start">
           {/* Contact Form */}
           <form ref={formRef} onSubmit={handleFormSubmit} className="flex flex-col gap-5">
-            {/* Success Message */}
-            {state.succeeded && (
-              <div className="flex items-center gap-3 p-4 rounded-xl bg-green-500/10 border border-green-500/20">
-                <CheckCircle className="w-5 h-5 text-green-500" />
-                <p className="text-green-500" style={{ fontFamily: "'Inter', sans-serif" }}>
-                  Thank you for your message! I will get back to you soon.
-                </p>
-              </div>
-            )}
-            
-            {/* Error Message */}
-            {state.errors && (
-              <div className="flex items-center gap-3 p-4 rounded-xl bg-red-500/10 border border-red-500/20">
-                <AlertCircle className="w-5 h-5 text-red-500" />
-                <p className="text-red-500" style={{ fontFamily: "'Inter', sans-serif" }}>
-                  Oops! Something went wrong. Please try again later.
-                </p>
-              </div>
-            )}
             <div className="form-field">
               <label
                 htmlFor="name"
@@ -214,8 +222,8 @@ const Contact = () => {
                 required
                 disabled={state.submitting}
               />
-              <ValidationError 
-                prefix="Name" 
+              <ValidationError
+                prefix="Name"
                 field="name"
                 errors={state.errors}
                 className="text-red-500 text-sm mt-1"
@@ -256,14 +264,13 @@ const Contact = () => {
                   {emailError}
                 </p>
               )}
-              <ValidationError 
-                prefix="Email" 
+              <ValidationError
+                prefix="Email"
                 field="email"
                 errors={state.errors}
                 className="text-red-500 text-sm mt-1"
               />
             </div>
-
 
 
             <div className="form-field">
@@ -292,8 +299,8 @@ const Contact = () => {
                 required
                 disabled={state.submitting}
               />
-              <ValidationError 
-                prefix="Message" 
+              <ValidationError
+                prefix="Message"
                 field="message"
                 errors={state.errors}
                 className="text-red-500 text-sm mt-1"
@@ -397,6 +404,7 @@ const Contact = () => {
           </div>
         </div>
       </div>
+      <ToastContainer toasts={toasts} onDismiss={removeToast} />
     </section>
   );
 };

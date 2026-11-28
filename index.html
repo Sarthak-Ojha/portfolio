@@ -16,21 +16,20 @@
       href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap">
   </noscript>
 
-  <!-- Microsoft Clarity Analytics -->
-  <script type="text/javascript">
-    (function(c,l,a,r,i,t,y){
-        c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(arguments)};
-        t=l.createElement(r);t.async=1;t.src="https://www.clarity.ms/tag/"+i;
-        y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);
-    })(window, document, "clarity", "script", "y6tioie2gn");
-  </script>
+  <!-- Umami Analytics (Privacy-Friendly, GDPR Compliant) -->
+  <script defer src="https://cloud.umami.is/script.js" data-website-id="YOUR_UMAMI_WEBSITE_ID"></script>
+  <!-- Alternative: Self-hosted Umami -->
+  <!-- <script defer src="/umami.js" data-website-id="YOUR_WEBSITE_ID"></script> -->
+  <noscript>
+    <div style="display:none;"><img src="https://cloud.umami.is/api/collect?url=https%3A%2F%2Fsarthakojha.com.np&referrer=&website=YOUR_UMAMI_WEBSITE_ID" alt="" /></div>
+  </noscript>
 
   <!-- Primary Meta Tags -->
   <title>Sarthak Ojha | Mobile & Full-Stack Developer</title>
   <meta name="description"
     content="I am a Mobile and Full-Stack Developer building scalable web and mobile apps with Flutter, React, and Node.js. Available for new projects.">
   <meta name="keywords"
-    content="sarthak ojha, mobile developer, full stack developer, flutter developer, react, next.js, web developer, software engineer, kathmandu nepal">
+    content="sarthak ojha, mobile developer, full stack developer, flutter developer, react, next.js, web developer, software engineer, kathmandu nepal, android, ios, cross-platform">
   <meta name="author" content="Sarthak Ojha">
   <meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1">
   <meta name="googlebot" content="index, follow">
@@ -39,38 +38,64 @@
   <meta name="distribution" content="global">
   <meta name="rating" content="general">
   <meta name="msvalidate.01" content="8C1DCDCEF66B45E2F78258B609304BE4">
+  <meta name="theme-color" content="#0a0a0a" media="(prefers-color-scheme: dark)">
+  <meta name="theme-color" content="#fafafa" media="(prefers-color-scheme: light)">
 
-  <!-- Open Graph / Facebook -->
+  <!-- Open Graph / Facebook / LinkedIn -->
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://sarthakojha.com.np/">
   <meta property="og:title" content="Sarthak Ojha | Mobile & Full-Stack Developer">
   <meta property="og:description"
     content="I am a Mobile and Full-Stack Developer building scalable web and mobile apps with Flutter, React, and Node.js. Available for new projects.">
+  <meta property="og:image" content="https://sarthakojha.com.np/og-image.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Sarthak Ojha - Mobile & Full-Stack Developer Portfolio">
   <meta property="og:site_name" content="Sarthak Ojha">
   <meta property="og:locale" content="en_US">
+  <meta property="og:locale:alternate" content="en_GB">
 
-  <!-- Twitter -->
-  <meta name="twitter:card" content="summary">
+  <!-- Twitter Card -->
+  <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:url" content="https://sarthakojha.com.np/">
   <meta name="twitter:title" content="Sarthak Ojha | Mobile & Full-Stack Developer">
   <meta name="twitter:description"
-    content="Mobile & Full-Stack Developer specializing in modern web and mobile applications.">
+    content="Mobile & Full-Stack Developer specializing in modern web and mobile applications with Flutter, React, Next.js, and Node.js.">
+  <meta name="twitter:image" content="https://sarthakojha.com.np/og-image.png">
+  <meta name="twitter:image:alt" content="Sarthak Ojha - Mobile & Full-Stack Developer Portfolio">
   <meta name="twitter:creator" content="@Sarthak_0jha">
+  <meta name="twitter:site" content="@Sarthak_0jha">
 
   <!-- LinkedIn -->
   <meta property="linkedin:owner" content="https://linkedin.com/in/sarthak-ojha">
 
-  <!-- Schema.org structured data -->
+  <!-- Additional SEO Meta Tags -->
+  <meta name="apple-mobile-web-app-title" content="Sarthak Ojha">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="default">
+  <meta name="format-detection" content="telephone=no">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="application-name" content="Sarthak Ojha Portfolio">
+
+  <!-- Geo Tags -->
+  <meta name="geo.region" content="NP">
+  <meta name="geo.placename" content="Kathmandu">
+  <meta name="geo.position" content="27.7172;85.3240">
+  <meta name="ICBM" content="27.7172, 85.3240">
+
+  <!-- Schema.org structured data - Person -->
   <script type="application/ld+json">
     {
       "@context": "https://schema.org",
       "@type": "Person",
       "name": "Sarthak Ojha",
       "url": "https://sarthakojha.com.np/",
+      "image": "https://sarthakojha.com.np/og-image.png",
       "sameAs": [
         "https://github.com/Sarthak-Ojha",
         "https://linkedin.com/in/sarthak-ojha",
-        "https://x.com/Sarthak_0jha"
+        "https://x.com/Sarthak_0jha",
+        "https://www.instagram.com/_sarthakojha/"
       ],
       "jobTitle": "Mobile & Full-Stack Developer",
       "description": "Sarthak Ojha is a Mobile & Full-Stack Developer specializing in Flutter, React, Next.js, and modern digital solutions.",
@@ -84,39 +109,61 @@
       "offers": {
         "@type": "Offer",
         "serviceType": "Software Development Services",
-        "description": "Full-Stack web development, iOS/Android mobile app development, UI/UX consulting, and scalable software architecture."
+        "description": "Full-Stack web development, iOS/Android mobile app development, UI/UX consulting, and scalable software architecture.",
+        "availability": "https://schema.org/InStock",
+        "priceSpecification": {
+          "@type": "PriceSpecification",
+          "priceCurrency": "USD"
+        }
       },
-      "email": "sarthakojha.np@gmail.com",
+      "email": "mailto:sarthakojha.np@gmail.com",
       "address": {
         "@type": "PostalAddress",
-        "addressCountry": "NP"
+        "addressCountry": "NP",
+        "addressLocality": "Kathmandu"
+      },
+      "alumniOf": {
+        "@type": "EducationalOrganization",
+        "name": "Tribhuvan University"
       }
     }
-    </script>
+  </script>
 
-  <!-- Organization Structured Data -->
+  <!-- Schema.org structured data - Organization -->
   <script type="application/ld+json">
     {
       "@context": "https://schema.org",
       "@type": "Organization",
       "name": "Sarthak Ojha - Mobile & Full-Stack Developer",
       "url": "https://sarthakojha.com.np/",
+      "logo": "https://sarthakojha.com.np/android-chrome-192x192.png",
+      "image": "https://sarthakojha.com.np/og-image.png",
       "description": "Sarthak Ojha is a Mobile & Full-Stack Developer specializing in Flutter, React, Next.js, and modern digital solutions.",
       "contactPoint": {
         "@type": "ContactPoint",
         "email": "sarthakojha.np@gmail.com",
         "contactType": "professional services",
-        "availableLanguage": ["English"]
+        "availableLanguage": ["English", "Nepali", "Hindi"],
+        "areaServed": "Worldwide"
       },
       "sameAs": [
         "https://linkedin.com/in/sarthak-ojha",
         "https://github.com/Sarthak-Ojha",
-        "https://x.com/Sarthak_0jha"
-      ]
+        "https://x.com/Sarthak_0jha",
+        "https://www.instagram.com/_sarthakojha/"
+      ],
+      "foundingLocation": {
+        "@type": "Place",
+        "address": {
+          "@type": "PostalAddress",
+          "addressCountry": "NP",
+          "addressLocality": "Kathmandu"
+        }
+      }
     }
-    </script>
+  </script>
 
-  <!-- Website Structured Data -->
+  <!-- Schema.org structured data - Website -->
   <script type="application/ld+json">
     {
       "@context": "https://schema.org",
@@ -129,11 +176,68 @@
       "url": "https://sarthakojha.com.np/",
       "description": "Portfolio website of Sarthak Ojha - Full-Stack & Mobile App Developer",
       "inLanguage": "en-US",
-      "isAccessibleForFree": true
+      "isAccessibleForFree": true,
+      "publisher": {
+        "@type": "Person",
+        "name": "Sarthak Ojha"
+      },
+      "potentialAction": {
+        "@type": "SearchAction",
+        "target": {
+          "@type": "EntryPoint",
+          "urlTemplate": "https://sarthakojha.com.np/#{search_term_string}"
+        },
+        "query-input": "required name=search_term_string"
+      }
     }
-    </script>
+  </script>
 
-  <!-- Favicon -->
+  <!-- Schema.org structured data - WebPage (Home Page) -->
+  <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "WebPage",
+      "name": "Sarthak Ojha | Mobile & Full-Stack Developer",
+      "description": "Portfolio website of Sarthak Ojha - Mobile & Full-Stack Developer specializing in Flutter, React, Next.js, and modern digital solutions.",
+      "url": "https://sarthakojha.com.np/",
+      "inLanguage": "en-US",
+      "isAccessibleForFree": true,
+      "primaryImageOfPage": {
+        "@type": "ImageObject",
+        "contentUrl": "https://sarthakojha.com.np/og-image.png",
+        "width": 1200,
+        "height": 630
+      },
+      "about": {
+        "@type": "Person",
+        "name": "Sarthak Ojha"
+      },
+      "mainEntity": {
+        "@type": "Person",
+        "name": "Sarthak Ojha"
+      },
+      "datePublished": "2024-01-01",
+      "dateModified": "2026-11-28"
+    }
+  </script>
+
+  <!-- Schema.org structured data - BreadcrumbList -->
+  <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Home",
+          "item": "https://sarthakojha.com.np/"
+        }
+      ]
+    }
+  </script>
+
+  <!-- Favicon & Manifest -->
   <link rel="icon" type="image/x-icon" href="/favicon.ico">
   <link rel="icon" type="image/png" sizes="48x48" href="/favicon-48x48.png">
   <link rel="icon" type="image/png" sizes="96x96" href="/favicon-96x96.png">
@@ -142,9 +246,9 @@
   <link rel="icon" type="image/png" sizes="16x16" href="/favicon-16x16.png">
   <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
   <link rel="manifest" href="/site.webmanifest">
-  <meta name="theme-color" content="#0f0f1a">
-  <meta name="msapplication-TileColor" content="#0f0f1a">
-  <meta name="application-name" content="Sarthak Ojha Portfolio">
+  <meta name="theme-color" content="#0a0a0a">
+  <meta name="msapplication-TileColor" content="#0a0a0a">
+  <meta name="msapplication-TileImage" content="/android-chrome-192x192.png">
   <meta name="apple-mobile-web-app-title" content="Sarthak Ojha">
   <meta name="apple-mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-status-bar-style" content="default">
@@ -153,8 +257,10 @@
   <link rel="canonical" href="https://sarthakojha.com.np/">
 
   <!-- Preconnect to critical origins -->
-  <link rel="preconnect" href="https://static.cloudflareinsights.com">
+  <link rel="preconnect" href="https://cloud.umami.is">
   <link rel="dns-prefetch" href="https://cdn.jsdelivr.net">
+  <link rel="dns-prefetch" href="https://fonts.googleapis.com">
+  <link rel="dns-prefetch" href="https://fonts.gstatic.com">
 
   <!-- System font fallback to prevent layout shifts -->
   <style>
@@ -284,7 +390,7 @@
   <div id="root">
     <!-- Static Fallback for Search Engine Crawlers & Screen Readers before hydration -->
     <h1 style="position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap; border: 0;">
-      Sarthak Ojha | Mobile &amp; Full-Stack Developer
+      Sarthak Ojha | Mobile & Full-Stack Developer
     </h1>
   </div>
   <script type="module" src="/src/main.tsx"></script>

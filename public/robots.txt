@@ -1,13 +1,22 @@
 User-agent: *
 Allow: /
 
-# Correct Live Sitemap Link
+# Sitemap Location
 Sitemap: https://sarthakojha.com.np/sitemap.xml
 
 # Avoid crawling build system internals or temporary test tracks
 Disallow: /node_modules/
 Disallow: /.next/
 Disallow: /dist/
+Disallow: /.git/
+Disallow: /.github/
+Disallow: /*.json$
+Disallow: /*.md$
+Disallow: /vite.config.ts
+Disallow: /tailwind.config.js
+Disallow: /postcss.config.js
+Disallow: /eslint.config.js
+Disallow: /tsconfig*.json
 
 # Maintain high discovery on static page visual components
 Allow: /public/
@@ -18,3 +27,12 @@ Allow: *.jpg
 Allow: *.jpeg
 Allow: *.svg
 Allow: *.webp
+Allow: *.ico
+Allow: *.woff
+Allow: *.woff2
+
+# Crawl delay for polite crawling
+Crawl-delay: 10
+
+# Host directive
+Host: https://sarthakojha.com.np

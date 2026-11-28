@@ -13,7 +13,17 @@ const Contact = lazy(() => import('./sections/Contact'));
 const Footer = lazy(() => import('./sections/Footer'));
 
 function App() {
-  const [darkMode, setDarkMode] = useState(false);
+  // Initialize dark mode from localStorage or system preference
+  const [darkMode, setDarkMode] = useState(() => {
+    if (typeof window !== 'undefined') {
+      const saved = localStorage.getItem('darkMode');
+      if (saved !== null) {
+        return JSON.parse(saved);
+      }
+      return window.matchMedia('(prefers-color-scheme: dark)').matches;
+    }
+    return false;
+  });
 
   useEffect(() => {
     if (darkMode) {
@@ -21,6 +31,7 @@ function App() {
     } else {
       document.documentElement.classList.remove('dark');
     }
+    localStorage.setItem('darkMode', JSON.stringify(darkMode));
   }, [darkMode]);
 
   // Defer heavy animations until after initial paint
@@ -73,7 +84,7 @@ function App() {
 
   return (
     <div className="app bg-[#fafafa] dark:bg-[#0a0a0a] min-h-screen transition-colors duration-300">
-      <Navbar darkMode={darkMode} toggleDark={() => setDarkMode(d => !d)} />
+      <Navbar darkMode={darkMode} toggleDark={() => setDarkMode((d: boolean) => !d)} />
       <main id="main-content">
         {/* Hero is eagerly loaded — it's the LCP element */}
         <Hero />

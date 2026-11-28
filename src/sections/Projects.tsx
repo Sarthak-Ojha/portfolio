@@ -114,7 +114,21 @@ const Projects = () => {
               className="project-item group border-b border-gray-200 dark:border-[#2a2a2a] py-5 cursor-pointer"
               onClick={() => toggleAccordion(index)}
             >
-              <div className="w-full flex items-center justify-between text-left group">
+              <div
+                className="w-full flex items-center justify-between text-left group"
+                role="button"
+                tabIndex={0}
+                onKeyDown={(e) => {
+                  if (e.key === 'Enter' || e.key === ' ') {
+                    e.preventDefault();
+                    toggleAccordion(index);
+                  }
+                }}
+                onClick={() => toggleAccordion(index)}
+                aria-expanded={expandedIndex === index}
+                aria-controls={`project-details-${index}`}
+                id={`project-trigger-${index}`}
+              >
                 <div className="flex flex-col md:flex-row md:items-baseline md:justify-between w-full pr-4">
                   <div className="flex flex-col md:flex-row md:items-baseline gap-2 md:gap-4">
                     <h3
@@ -133,10 +147,14 @@ const Projects = () => {
                 </div>
                 <ChevronDown
                   className={`w-5 h-5 text-[#404040] dark:text-[#d4d4d4] flex-shrink-0 transition-transform duration-300 ${expandedIndex === index ? 'rotate-180' : ''}`}
+                  aria-hidden="true"
                 />
               </div>
               
-              <div 
+              <div
+                id={`project-details-${index}`}
+                role="region"
+                aria-labelledby={`project-trigger-${index}`}
                 className={`grid transition-all duration-300 ease-in-out ${expandedIndex === index ? 'grid-rows-[1fr] opacity-100 mt-4' : 'grid-rows-[0fr] opacity-0 mt-0'}`}
               >
                 <div className="overflow-hidden">

@@ -95,21 +95,6 @@ a {
   transition: all 0.2s ease-out;
 }
 
-/* Navigation link underline */
-nav a:not([download])::after {
-  content: '';
-  position: absolute;
-  bottom: -2px;
-  left: 0;
-  width: 0;
-  height: 1px;
-  background: currentColor;
-  transition: width 0.2s ease-out;
-}
-
-nav a:not([download]):hover::after {
-  width: 100%;
-}
 
 /* Responsive adjustments */
 @media (max-width: 768px) {

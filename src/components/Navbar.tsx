@@ -50,7 +50,7 @@ const Navbar = ({ darkMode, toggleDark }: NavbarProps) => {
         <div className="max-w-5xl mx-auto flex items-center justify-between">
           <a
             href="/"
-            className="text-2xl font-bold text-[#0a0a0a] dark:text-[#fafafa]"
+            className="text-2xl font-bold text-[#0a0a0a] dark:text-[#fafafa] no-underline hover:no-underline inline-block transition-transform duration-200 hover:scale-110"
             style={{ fontFamily: "'Space Grotesk', sans-serif" }}
             aria-label="Sarthak Ojha - Home"
           >
@@ -63,24 +63,24 @@ const Navbar = ({ darkMode, toggleDark }: NavbarProps) => {
               <a
                 key={link.name}
                 href={link.href}
-                className="text-sm font-medium text-[#0a0a0a] dark:text-[#fafafa] hover:text-[#262626] dark:hover:text-[#d4d4d4] transition-colors"
+                className="text-sm font-medium text-[#0a0a0a] dark:text-[#fafafa] hover:text-[#262626] dark:hover:text-[#d4d4d4] no-underline hover:no-underline inline-block transition-all duration-200 hover:scale-110"
                 style={{ fontFamily: "'Inter', sans-serif" }}
               >
                 {link.name}
               </a>
             ))}
 
-            {/* Thaili Download Dropdown */}
+            {/* My Apps Dropdown */}
             <div className="relative" ref={dropdownRef}>
               <button
                 type="button"
                 onClick={() => setIsDownloadOpen(!isDownloadOpen)}
                 className="flex items-center gap-1 text-sm font-semibold px-3 py-1.5 rounded-full border border-teal-500/40 text-teal-600 dark:text-teal-400 hover:bg-teal-500/10 transition-colors"
                 style={{ fontFamily: "'Inter', sans-serif" }}
-                aria-label="Download Thaili"
+                aria-label="My Apps"
                 aria-expanded={isDownloadOpen}
               >
-                <span>Thaili</span>
+                <span>My Apps</span>
                 <ChevronDown className={`w-3.5 h-3.5 transition-transform duration-200 ${isDownloadOpen ? 'rotate-180' : ''}`} />
               </button>
 
@@ -88,7 +88,7 @@ const Navbar = ({ darkMode, toggleDark }: NavbarProps) => {
               {isDownloadOpen && (
                 <div className="absolute right-0 mt-2 w-64 bg-white dark:bg-[#111111] border border-gray-200 dark:border-[#222222] rounded-xl shadow-xl py-2 z-50 animate-in fade-in zoom-in-95 duration-150">
                   <div className="px-3 py-1 text-[11px] font-semibold text-gray-400 uppercase tracking-wider">
-                    Download for Desktop
+                    My Apps
                   </div>
                   {downloadOptions.map((opt) => (
                     <a
@@ -99,7 +99,7 @@ const Navbar = ({ darkMode, toggleDark }: NavbarProps) => {
                       className="flex items-center justify-between px-3 py-2 text-sm text-[#0a0a0a] dark:text-[#fafafa] hover:bg-teal-50 dark:hover:bg-teal-950/30 transition-colors"
                     >
                       <div className="flex flex-col text-left">
-                        <span className="font-medium text-sm">{opt.os}</span>
+                        <span className="font-medium text-sm">Thaili ({opt.os})</span>
                         <span className="text-[11px] text-gray-500 dark:text-gray-400">{opt.type}</span>
                       </div>
                       <Download className="w-4 h-4 text-teal-600 dark:text-teal-400 shrink-0 ml-2" />
@@ -153,10 +153,10 @@ const Navbar = ({ darkMode, toggleDark }: NavbarProps) => {
                 </a>
               ))}
 
-              {/* Mobile Download Section */}
+              {/* Mobile Apps Section */}
               <div className="pt-2 border-t border-gray-100 dark:border-[#1a1a1a]">
                 <span className="text-xs font-semibold text-gray-400 uppercase tracking-wider block mb-2">
-                  Download Thaili
+                  My Apps
                 </span>
                 <div className="flex flex-col gap-2">
                   {downloadOptions.map((opt) => (
@@ -169,7 +169,7 @@ const Navbar = ({ darkMode, toggleDark }: NavbarProps) => {
                       style={{ fontFamily: "'Inter', sans-serif" }}
                     >
                       <div className="flex flex-col text-left">
-                        <span>Download for {opt.os}</span>
+                        <span>Thaili ({opt.os})</span>
                         <span className="text-[11px] font-normal text-gray-500 dark:text-gray-400">{opt.type}</span>
                       </div>
                       <Download className="w-4 h-4 shrink-0 ml-2" />
